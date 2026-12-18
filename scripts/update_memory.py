@@ -232,6 +232,11 @@ def main(base_path=None):
                 prov = config.get("LOCAL_LLM_PROVIDER", "ollama").lower()
                 if prov == "lmstudio":
                     url = config.get("LMSTUDIO_URL", "http://localhost:1234/v1")
+                    try:
+                        from lmstudio_helper import ensure_lmstudio_model_loaded
+                    except ImportError:
+                        from scripts.lmstudio_helper import ensure_lmstudio_model_loaded
+                    local_db_model_id = ensure_lmstudio_model_loaded(url, local_db_model_id)
                 else:
                     url = config.get("OLLAMA_URL", "http://localhost:11434/v1")
                 try:
@@ -307,6 +312,11 @@ def main(base_path=None):
                 prov = config.get("LOCAL_LLM_PROVIDER", "ollama").lower()
                 if prov == "lmstudio":
                     url = config.get("LMSTUDIO_URL", "http://localhost:1234/v1")
+                    try:
+                        from lmstudio_helper import ensure_lmstudio_model_loaded
+                    except ImportError:
+                        from scripts.lmstudio_helper import ensure_lmstudio_model_loaded
+                    local_db_model_id = ensure_lmstudio_model_loaded(url, local_db_model_id)
                 else:
                     url = config.get("OLLAMA_URL", "http://localhost:11434/v1")
                 try:
@@ -391,11 +401,11 @@ def main(base_path=None):
             ids=[mem_id]
         )
 
-        # --- 4. 古いデータの削除 (1年経過分) ---
-        one_year_ago_ts = (now - timedelta(days=365)).timestamp()
-        old_data = collection.get(where={"unix": {"$lt": one_year_ago_ts}})
-        if old_data and old_data.get("ids"):
-            collection.delete(ids=old_data["ids"])
+        # --- 4. 古いデータの削除 (V1.3.11: 保存期間無制限に変更のため削除処理は無効化) ---
+        # one_year_ago_ts = (now - timedelta(days=365)).timestamp()
+        # old_data = collection.get(where={"unix": {"$lt": one_year_ago_ts}})
+        # if old_data and old_data.get("ids"):
+        #     collection.delete(ids=old_data["ids"])
 
         # --- 5. 最新のキーワードタグ生成 ---
         tag_interval = config.get("TAG_GENERATION_INTERVAL", 5)

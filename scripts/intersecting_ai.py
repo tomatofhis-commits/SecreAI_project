@@ -186,11 +186,16 @@ async def generate_intersecting_response(query, image_path, config, root, lang_d
             import httpx
             url = config.get("LMSTUDIO_URL", "http://localhost:1234/v1")
             url_resolved = url.replace("localhost", "127.0.0.1")
+            try:
+                from lmstudio_helper import ensure_lmstudio_model_loaded
+            except ImportError:
+                from scripts.lmstudio_helper import ensure_lmstudio_model_loaded
+            active_lm_model = await asyncio.to_thread(ensure_lmstudio_model_loaded, url_resolved, local_model, send_log_to_hub)
             async with httpx.AsyncClient(timeout=180.0) as client:
                 res = await client.post(
                     f"{url_resolved.rstrip('/')}/chat/completions",
                     json={
-                        "model": local_model,
+                        "model": active_lm_model,
                         "messages": [{'role': 'user', 'content': final_prompt}],
                         "temperature": 0.3
                     }

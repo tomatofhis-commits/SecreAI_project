@@ -1,4 +1,4 @@
-# SecreAI - 高性能AI秘書システム / High-Performance AI Assistant System (Ver 1.3.9)
+# SecreAI - 高性能AI秘書システム / High-Performance AI Assistant System (Ver 1.3.11)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python: 3.12+](https://img.shields.io/badge/Python-3.12+-blue.svg)](https://www.python.org/)
@@ -11,7 +11,7 @@ SecreAIは、Google Geminiをコアエンジンに据え、ウェブ検索、画
 
 ---
 
-## 主要機能 / Key Features (Ver 1.3.9)
+## 主要機能 / Key Features (Ver 1.3.11)
 
 - **固有名詞自己学習の多層防御バリデータ ＆ 10言語音韻照合 (Ver 1.3.9) / Defense-in-Depth Proper Noun Validator & 10-Language Phonetic Matching**:
   画像認識時の固有名詞自己学習において、文末の疑問符・質問文や日常会話フレーズを第1防壁で高速排除。第2防壁として2,153文字の常用・ゲーム漢字音訓データ（kanji_readings.json）による音読み・訓読み照合や欧文簡易Metaphone・韓国語ハングル数式分解を搭載し、カード名（嵐の目、ウギン 等）や当て字（ウギン＝右舷、ヨーテボリ＝両手掘り 等）の誤認識を完璧に学習しつつ無関係な単語混入を完全遮断。  

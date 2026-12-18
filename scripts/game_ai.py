@@ -1106,18 +1106,12 @@ def call_local_llm_chat(config, messages, json_mode=False, timeout=60):
             url = url + "/v1"
         api_url = url + "/chat/completions"
 
-        # LM Studio でロード中の最新モデル ID を自動取得（モデル名不一致による400エラーを根絶）
-        active_model = model
+        # LM Studio でロード中の最新モデル ID を自動取得（未ロードなら自動ロード）
         try:
-            models_resp = requests.get(f"{url}/models", timeout=3)
-            if models_resp.status_code == 200:
-                m_data = models_resp.json().get("data", [])
-                if m_data and len(m_data) > 0:
-                    loaded_id = m_data[0].get("id")
-                    if loaded_id:
-                        active_model = loaded_id
-        except:
-            pass
+            from lmstudio_helper import ensure_lmstudio_model_loaded
+        except ImportError:
+            from scripts.lmstudio_helper import ensure_lmstudio_model_loaded
+        active_model = ensure_lmstudio_model_loaded(url, model, log_fn=send_log_to_hub)
 
         payload = {
             "model": active_model,
@@ -1289,6 +1283,12 @@ def chat_with_ai(prompt, image=None, config=None, root=None, lang_data=None, dic
             messages.append({"role": "user", "content": user_content})  # 常に "user" で追加
             
             # ペイロード内のモデルIDとメッセージを最新に上書きして送信
+            if provider_local == "lmstudio":
+                try:
+                    from lmstudio_helper import ensure_lmstudio_model_loaded
+                except ImportError:
+                    from scripts.lmstudio_helper import ensure_lmstudio_model_loaded
+                model_id = ensure_lmstudio_model_loaded(url, model_id, log_fn=send_log_to_hub)
             payload["model"] = model_id
             payload["messages"] = messages
             

@@ -1,3 +1,8 @@
+ver1.3.11
+・長期記憶データベース（ChromaDB）の保存期間制限（1年経過分の自動削除）を廃止し、無制限保存に変更
+・LM Studio 利用時にモデルが未ロードだった場合、自動的にモデルをロードしてから推論・要約（Web検索要約・DB要約など）を実行する機能を追加（scripts/lmstudio_helper.py）
+・常駐 API サーバー（ポート: 5003）の起動・再起動が完了するまで、ボイス・画面認識・チャット送信ボタンをロックし、起動前の誤操作による想定外動作を防止
+
 ver1.3.10
 ・詳細設定画面にて、通常のAIの思考レベル（THINKING_BUDGET）を変更しても「中（medium）」に固定されてしまうバグを修正（思考レベル対応モデル判定を最新の model_registry.supports_thinking に統一）
 ・Gemini モデル選択肢を刷新：通常用を安い順（gemini-3.1-flash-lite / 3.5-flash-lite / 3.6-flash / 3.8-flash / 4-hydrogen / 4-argon）に整理し、複雑なモデル用を gemini-3.8-flash / 4-hydrogen / 4-argon の思考レベル（中・高）に統一

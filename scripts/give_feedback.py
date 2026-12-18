@@ -116,8 +116,13 @@ def generate_ai_text(prompt, config, system_instr=None, is_json=False):
             }
         else: # lmstudio
             url = config.get("LMSTUDIO_URL", "http://localhost:1234/v1")
+            try:
+                from lmstudio_helper import ensure_lmstudio_model_loaded
+            except ImportError:
+                from scripts.lmstudio_helper import ensure_lmstudio_model_loaded
+            active_lm_model = ensure_lmstudio_model_loaded(url, model_id)
             payload = {
-                "model": model_id,
+                "model": active_lm_model,
                 "messages": [{"role": "user", "content": full_prompt}],
                 "temperature": 0.5
             }

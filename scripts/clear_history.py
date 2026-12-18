@@ -162,7 +162,12 @@ def main():
                         payload = {"model": local_db_model_id, "messages": [{"role": "user", "content": prompt}], "options": {"num_ctx": 8192, "temperature": 0.3}}
                     else: # lmstudio
                         url = config.get("LMSTUDIO_URL", "http://localhost:1234/v1")
-                        payload = {"model": local_db_model_id, "messages": [{"role": "user", "content": prompt}], "temperature": 0.3}
+                        try:
+                            from lmstudio_helper import ensure_lmstudio_model_loaded
+                        except ImportError:
+                            from scripts.lmstudio_helper import ensure_lmstudio_model_loaded
+                        active_lm_model = ensure_lmstudio_model_loaded(url, local_db_model_id, log_fn=send_log_to_hub)
+                        payload = {"model": active_lm_model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.3}
                     res = requests.post(f"{url.rstrip('/')}/chat/completions", json=payload, timeout=240)
                     res.raise_for_status()
                     return res.json()['choices'][0]['message']['content'].strip()
@@ -234,7 +239,12 @@ def main():
                             payload = {"model": main_model_id, "messages": [{"role": "user", "content": prompt}], "options": {"num_ctx": 8192, "temperature": 0.3}}
                         else: # lmstudio
                             url = config.get("LMSTUDIO_URL", "http://localhost:1234/v1")
-                            payload = {"model": main_model_id, "messages": [{"role": "user", "content": prompt}], "temperature": 0.3}
+                            try:
+                                from lmstudio_helper import ensure_lmstudio_model_loaded
+                            except ImportError:
+                                from scripts.lmstudio_helper import ensure_lmstudio_model_loaded
+                            active_lm_model = ensure_lmstudio_model_loaded(url, main_model_id, log_fn=send_log_to_hub)
+                            payload = {"model": active_lm_model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.3}
                         res = requests.post(f"{url.rstrip('/')}/chat/completions", json=payload, timeout=240)
                         res.raise_for_status()
                         return res.json()['choices'][0]['message']['content'].strip()

@@ -47,9 +47,14 @@ def get_ai_response(prompt, config, response_json=False):
                     import requests
                     raw_url = config.get("LMSTUDIO_URL", "http://localhost:1234/v1")
                     url_resolved = raw_url.replace("localhost", "127.0.0.1")
+                    try:
+                        from lmstudio_helper import ensure_lmstudio_model_loaded
+                    except ImportError:
+                        from scripts.lmstudio_helper import ensure_lmstudio_model_loaded
+                    active_lm_model = ensure_lmstudio_model_loaded(url_resolved, actual_model_id)
                     
                     post_data = {
-                        "model": actual_model_id,
+                        "model": active_lm_model,
                         "messages": [{"role": "user", "content": prompt}],
                         "temperature": 0.2
                     }

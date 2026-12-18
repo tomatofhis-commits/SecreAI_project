@@ -58,6 +58,9 @@ namespace SecreAI_Hub
         private Border _indicatorBorder;
         private TextBox _logTextBox;
         private TextBox _chatTextBox;
+        private Button _btnSendChat;
+        private volatile bool _isGameAiServerReady = false;
+        private volatile bool _isAiScriptBusy = false;
         private ComboBox _winSelectorCombo;
         private ComboBox _voiceSpeedCombo;
         private TextBox _contextTextBox;
@@ -95,7 +98,7 @@ namespace SecreAI_Hub
             LoadLanguage();
 
             // Window Settings
-            Title = "SecreAI Hub v1.3.10 - Controller";
+            Title = "SecreAI Hub v1.3.11 - Controller";
             Width = 1150;
             Height = 880;
             Background = new SolidColorBrush(Color.FromRgb(18, 18, 20));
@@ -320,7 +323,7 @@ namespace SecreAI_Hub
             chatGrid.Children.Add(_chatTextBox);
             Grid.SetColumn(_chatTextBox, 0);
 
-            Button btnSendChat = new Button
+            _btnSendChat = new Button
             {
                 Content = "Send",
                 Width = 80,
@@ -331,9 +334,9 @@ namespace SecreAI_Hub
                 BorderThickness = new Thickness(0),
                 Cursor = Cursors.Hand
             };
-            btnSendChat.Click += (s, e) => SendChatMessage();
-            chatGrid.Children.Add(btnSendChat);
-            Grid.SetColumn(btnSendChat, 1);
+            _btnSendChat.Click += (s, e) => SendChatMessage();
+            chatGrid.Children.Add(_btnSendChat);
+            Grid.SetColumn(_btnSendChat, 1);
 
             leftGrid.Children.Add(chatGrid);
             Grid.SetRow(chatGrid, 3);
@@ -596,6 +599,20 @@ namespace SecreAI_Hub
         #endregion
 
         #region Operations, Settings & Launcher Logic
+        private void UpdateAiControlsEnabled()
+        {
+            if (!Dispatcher.CheckAccess())
+            {
+                Dispatcher.BeginInvoke(new Action(UpdateAiControlsEnabled));
+                return;
+            }
+            bool canUse = _isGameAiServerReady && !_isAiScriptBusy;
+            if (_btnVoice != null) _btnVoice.IsEnabled = canUse;
+            if (_btnVision != null) _btnVision.IsEnabled = canUse;
+            if (_btnSendChat != null) _btnSendChat.IsEnabled = canUse;
+            if (_chatTextBox != null) _chatTextBox.IsEnabled = canUse;
+        }
+
         public void UpdateLogArea(string text, bool isError = false, string errorCode = null)
         {
             if (!Dispatcher.CheckAccess())
@@ -607,6 +624,12 @@ namespace SecreAI_Hub
             string prefix = isError ? "[ERROR] " : "";
             _logTextBox.AppendText(prefix + text + "\n");
             _logTextBox.ScrollToEnd();
+
+            if (!isError && text != null && text.Contains("システム: 常駐 API サーバーが起動しました"))
+            {
+                _isGameAiServerReady = true;
+                UpdateAiControlsEnabled();
+            }
 
             if (isError)
             {
@@ -629,6 +652,7 @@ namespace SecreAI_Hub
 
         private void SendChatMessage()
         {
+            if (!_isGameAiServerReady || _isAiScriptBusy) return;
             string chatText = _chatTextBox.Text.Trim();
             if (!string.IsNullOrEmpty(chatText))
             {
@@ -694,10 +718,8 @@ namespace SecreAI_Hub
                     if (isAiScript)
                     {
                         Thread.Sleep(3000);
-                        Dispatcher.BeginInvoke(new Action(() => {
-                            _btnVoice.IsEnabled = true;
-                            _btnVision.IsEnabled = true;
-                        }));
+                        _isAiScriptBusy = false;
+                        UpdateAiControlsEnabled();
                     }
                     
                     p.WaitForExit();
@@ -713,10 +735,8 @@ namespace SecreAI_Hub
             {
                 if (!started && isAiScript)
                 {
-                    Dispatcher.BeginInvoke(new Action(() => {
-                        _btnVoice.IsEnabled = true;
-                        _btnVision.IsEnabled = true;
-                    }));
+                    _isAiScriptBusy = false;
+                    UpdateAiControlsEnabled();
                 }
             }
         }
@@ -730,11 +750,7 @@ namespace SecreAI_Hub
 
             if (isAiScript)
             {
-                bool isLocked = false;
-                Dispatcher.Invoke(new Action(() => {
-                    isLocked = !_btnVoice.IsEnabled;
-                }));
-                if (isLocked)
+                if (!_isGameAiServerReady || _isAiScriptBusy)
                 {
                     return;
                 }
@@ -745,10 +761,8 @@ namespace SecreAI_Hub
             Thread t = new Thread(() => {
                 if (isAiScript)
                 {
-                    Dispatcher.BeginInvoke(new Action(() => {
-                        _btnVoice.IsEnabled = false;
-                        _btnVision.IsEnabled = false;
-                    }));
+                    _isAiScriptBusy = true;
+                    UpdateAiControlsEnabled();
                 }
 
                 bool started = false;
@@ -797,10 +811,8 @@ namespace SecreAI_Hub
                         if (started)
                         {
                             Thread.Sleep(3000);
-                            Dispatcher.BeginInvoke(new Action(() => {
-                                _btnVoice.IsEnabled = true;
-                                _btnVision.IsEnabled = true;
-                            }));
+                            _isAiScriptBusy = false;
+                            UpdateAiControlsEnabled();
                         }
                         else
                         {
@@ -1505,6 +1517,9 @@ namespace SecreAI_Hub
                 return;
             }
 
+            _isGameAiServerReady = false;
+            UpdateAiControlsEnabled();
+
             try
             {
                 if (_gameAiServerProcess != null)
@@ -1538,6 +1553,8 @@ namespace SecreAI_Hub
             }
             catch (Exception ex)
             {
+                _isGameAiServerReady = true;
+                UpdateAiControlsEnabled();
                 Dispatcher.BeginInvoke(new Action(() => {
                     UpdateLogArea("[Game AI] 常駐 API サーバーの起動に失敗しました: " + ex.Message, true);
                 }));
@@ -1546,6 +1563,8 @@ namespace SecreAI_Hub
 
         private void RestartGameAiServerProcess()
         {
+            _isGameAiServerReady = false;
+            UpdateAiControlsEnabled();
             try
             {
                 if (_gameAiServerProcess != null && !_gameAiServerProcess.HasExited)
@@ -1954,7 +1973,7 @@ namespace SecreAI_Hub
                         if (data != null && data.TryGetValue("tag_name", out tagObj))
                         {
                             string latestV = tagObj.ToString().TrimStart('v');
-                            string currentV = "1.3.9";
+                            string currentV = "1.3.11";
                             
                             if (string.Compare(latestV, currentV) > 0)
                             {
