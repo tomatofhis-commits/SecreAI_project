@@ -117,7 +117,7 @@
         "tab_extensions": "扩展功能 (Extensions)",
         "enable_subtitle": "启用本地AI字幕系统联动\n(将文本发送到 ws://localhost:8765)",
         "deprecation_notice": "⚠ Gemini 2.5 系列停用日期\nGemini 2.5 Flash: 2026年6月17日 / Gemini 2.5 Flash-Lite: 2026年7月22日",
-        "thinking_level_label": "思考级别 (仅限 3.1-flash-lite / 3.5-flash):",
+        "thinking_level_label": "思考级别:",
         "thinking_min": "最小",
         "thinking_low": "低",
         "thinking_mid": "中",
@@ -217,7 +217,8 @@
         "dict_msg_applied": "已应用修改。点击「保存修改到文件」完成保存。",
         "dict_confirm_delete": "确定要从词典中删除『{name}』吗？",
         "dict_msg_save_success": "词典已保存并成功生效。",
-        "dict_confirm_discard": "存在未保存的修改，是否放弃？"
+        "dict_confirm_discard": "存在未保存的修改，是否放弃？",
+        "thinking_xhigh": "最高"
     },
     "log_messages": {
         "module_loaded": "系统: 记忆更新模块已加载。",

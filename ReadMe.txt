@@ -1,4 +1,4 @@
-　SecreAI - ユーザーガイド (Ver 1.3.11)
+　SecreAI - ユーザーガイド (Ver 1.3.12)
 
 この度は「AI秘書システム SecreAI」をご利用いただきありがとうございます。
 本システムは、Googleの最新AI「Gemini」をメインエンジンとして使用し、会話・視覚（画面キャプチャ）・ネット検索を組み合わせた高度な応答を生成します。
@@ -89,12 +89,15 @@ https://github.com/tomatofhis-commits/SecreAI_project
 ・Good/Badフィードバック: AIの回答を評価します。AIはこれを分析して学習します。
 ・今日の前置条件: AIにその日の状況（遊んでいるゲームなど）を事前に伝えておけます。
 
-4. Ver 1.3.11 の注目機能
-・長期記憶データベースの保存期間を無制限に変更（1年経過分の自動削除を廃止）
-・LM Studio モデル未ロード時の自動ロード機能を追加（Web検索要約・DB要約・チャットなど全ローカルLLM呼び出しに対応）
-・常駐 API サーバー（ポート: 5003）起動完了前のUI操作ロック（ボイス・画面認識・チャット送信の誤操作防止）
+4. Ver 1.3.12 の注目機能
+・Gemini 最新モデルへの対応（gemini-4-hydrogen → gemini-helium、gemini-4-argon → gemini-4-neon、通常・Pro・データベース用すべて更新＆自動移行対応）
+・選択した Gemini モデルに応じた思考レベル選択肢の動的切替（gemini-helium の minimal〜xhigh 5段階、gemini-4-neon の low〜xhigh 4段階、3.8-flash の low〜high 3段階、3.1/3.5-flash-lite・3.6-flash の minimal〜high 4段階に対応し、非対応モデルへ切替時は自動で最小の有効レベルへ変更）
+・全 API 呼び出しスクリプトの思考レベル判定・正規化処理を model_registry に統一
 
 5. 以前のバージョンの注目機能
+・長期記憶データベースの保存期間を無制限に変更（1年経過分の自動削除を廃止） (Ver 1.3.11)
+・LM Studio モデル未ロード時の自動ロード機能を追加（Web検索要約・DB要約・チャットなど全ローカルLLM呼び出しに対応） (Ver 1.3.11)
+・常駐 API サーバー（ポート: 5003）起動完了前のUI操作ロック（ボイス・画面認識・チャット送信の誤操作防止） (Ver 1.3.11)
 ・最新AIモデルラインナップへの全面刷新（Gemini 4 系列 / GPT-6 系列対応） (Ver 1.3.10)
   - Gemini 通常用モデルをコスト順に整理（gemini-3.1-flash-lite / 3.5-flash-lite / 3.6-flash / 3.8-flash / 4-hydrogen / 4-argon）。
   - 複雑なモデル・データベース用も最新ラインナップ（gemini-3.8-flash / 4-hydrogen / 4-argon の思考レベル中・高など）に統一。

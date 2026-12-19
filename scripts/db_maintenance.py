@@ -121,15 +121,13 @@ def get_ai_response(prompt, config, response_json=False):
                 level = thinking_budget
 
             try:
-                from model_registry import supports_thinking
+                from model_registry import normalize_thinking_level
             except ImportError:
-                from scripts.model_registry import supports_thinking
+                from scripts.model_registry import normalize_thinking_level
 
-            if supports_thinking(actual_model_id) and level:
-                if actual_model_id == "gemini-3.5-flash-lite":
-                    if level not in ("medium", "high"):
-                        level = "medium"
-                gen_config["thinking_config"] = {"thinking_level": level.upper()}
+            normalized_level = normalize_thinking_level(actual_model_id, level)
+            if normalized_level:
+                gen_config["thinking_config"] = {"thinking_level": normalized_level.upper()}
 
             res = client.models.generate_content(
                 model=actual_model_id,

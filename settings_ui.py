@@ -291,7 +291,8 @@ def open_settings_window(parent, config_path, current_config, save_callback):
         l_set.get("thinking_min", "最小"):     "minimal",
         l_set.get("thinking_low", "低"):       "low",
         l_set.get("thinking_mid", "中"):       "medium",
-        l_set.get("thinking_high", "高"):       "high",
+        l_set.get("thinking_high", "高"):      "high",
+        l_set.get("thinking_xhigh", "最高"):   "xhigh",
     }
     _budget_val = config.get("THINKING_BUDGET", "medium")
     if _budget_val not in THINKING_OPTIONS.values():
@@ -303,7 +304,18 @@ def open_settings_window(parent, config_path, current_config, save_callback):
     thinking_menu.pack(pady=2, fill="x")
 
     def update_thinking_state(*args):
-        if model_registry.supports_thinking(model_var.get()):
+        supported_levels = model_registry.get_supported_thinking_levels(model_var.get())
+        if supported_levels:
+            menu = thinking_menu["menu"]
+            menu.delete(0, "end")
+            for lvl in supported_levels:
+                lbl = _reverse_map.get(lvl)
+                if lbl:
+                    menu.add_command(label=lbl, command=tk._setit(thinking_var, lbl))
+            current_val = THINKING_OPTIONS.get(thinking_var.get(), "")
+            if current_val not in supported_levels:
+                min_valid_lvl = supported_levels[0]
+                thinking_var.set(_reverse_map.get(min_valid_lvl, l_set.get("thinking_low", "低")))
             thinking_menu.configure(state="normal")
             thinking_label.configure(fg="black")
         else:
@@ -1464,9 +1476,10 @@ def open_settings_window(parent, config_path, current_config, save_callback):
         config["LOCAL_LLM_PROVIDER"] = local_provider_var.get()
         config["MODEL_ID_LOCAL"] = llama_model_var.get()
 
-        # 思考レベル: 対応モデルの場合は選択値を保存、非対応時は "medium"
+        # 思考レベル: 対応モデルの場合は有効レベルへ正規化して保存、非対応時は "medium"
         if model_registry.supports_thinking(config["MODEL_ID"]):
-            config["THINKING_BUDGET"] = THINKING_OPTIONS.get(thinking_var.get(), "medium")
+            selected_level = THINKING_OPTIONS.get(thinking_var.get(), "medium")
+            config["THINKING_BUDGET"] = model_registry.normalize_thinking_level(config["MODEL_ID"], selected_level) or "medium"
         else:
             config["THINKING_BUDGET"] = "medium"
         

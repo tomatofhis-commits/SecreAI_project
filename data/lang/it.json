@@ -117,7 +117,7 @@
         "tab_extensions": "Estensioni (Extensions)",
         "enable_subtitle": "Abilita l'integrazione del sistema di sottotitoli IA locale\n(Invia testo a ws://localhost:8765)",
         "deprecation_notice": "⚠ Fine della serie Gemini 2.5\nGemini 2.5 Flash: 17 giugno 2026 / Gemini 2.5 Flash-Lite: 22 luglio 2026",
-        "thinking_level_label": "Livello di pensiero (solo 3.1-flash-lite / 3.5-flash):",
+        "thinking_level_label": "Livello di pensiero:",
         "thinking_min": "Minimo",
         "thinking_low": "Basso",
         "thinking_mid": "Medio",
@@ -217,7 +217,8 @@
         "dict_msg_applied": "Modifiche applicate. Clicca su 'Salva' per salvare.",
         "dict_confirm_delete": "Eliminare '{name}' dal dizionario?",
         "dict_msg_save_success": "Dizionario salvato con successo.",
-        "dict_confirm_discard": "Annullare le modifiche non salvate?"
+        "dict_confirm_discard": "Annullare le modifiche non salvate?",
+        "thinking_xhigh": "Molto alto"
     },
     "log_messages": {
         "module_loaded": "Sistema: Modulo aggiornamento memoria caricato.",

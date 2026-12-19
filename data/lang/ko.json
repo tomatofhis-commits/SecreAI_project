@@ -115,7 +115,7 @@
         "tab_extensions": "확장 기능 (Extensions)",
         "enable_subtitle": "로컬 AI 자막 시스템 연동 활성화\n(ws://localhost:8765 로 텍스트 전송)",
         "deprecation_notice": "⚠ Gemini 2.5 시리즈 종료 예정일\nGemini 2.5 Flash: 2026년 6月 17일 / Gemini 2.5 Flash-Lite: 2026년 7월 22일",
-        "thinking_level_label": "사고 레벨 (3.1-flash-lite / 3.5-flash 전용):",
+        "thinking_level_label": "사고 레벨:",
         "thinking_min": "최소",
         "thinking_low": "낮음",
         "thinking_mid": "중간",
@@ -215,7 +215,8 @@
         "dict_msg_applied": "첨삭 내용이 반영되었습니다. '저장'을 누르면 파일에 저장됩니다.",
         "dict_confirm_delete": "'{name}' 항목을 사전에서 삭제하시겠습니까?",
         "dict_msg_save_success": "사전을 저장하고 반영을 완료했습니다.",
-        "dict_confirm_discard": "저장되지 않은 변경 사항을 취소하시겠습니까?"
+        "dict_confirm_discard": "저장되지 않은 변경 사항을 취소하시겠습니까?",
+        "thinking_xhigh": "최고"
     },
     "log_messages": {
         "module_loaded": "시스템: 기억 업데이트 모듈이 로드되었습니다.",

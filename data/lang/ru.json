@@ -117,7 +117,7 @@
         "tab_extensions": "Расширения (Extensions)",
         "enable_subtitle": "Включить интеграцию с локальной системой субтитров ИИ\n(Отправляет текст на ws://localhost:8765)",
         "deprecation_notice": "⚠ Окончание поддержки серии Gemini 2.5\nGemini 2.5 Flash: 17 июня 2026 г. / Gemini 2.5 Flash-Lite: 22 июля 2026 г.",
-        "thinking_level_label": "Уровень мышления (только 3.1-flash-lite / 3.5-flash):",
+        "thinking_level_label": "Уровень мышления:",
         "thinking_min": "Минимальный",
         "thinking_low": "Низкий",
         "thinking_mid": "Средний",
@@ -217,7 +217,8 @@
         "dict_msg_applied": "Правки применены. Нажмите 'Сохранить', чтобы записать файл.",
         "dict_confirm_delete": "Удалить '{name}' из словаря?",
         "dict_msg_save_success": "Словарь успешно сохранен.",
-        "dict_confirm_discard": "Отменить несохраненные изменения?"
+        "dict_confirm_discard": "Отменить несохраненные изменения?",
+        "thinking_xhigh": "Очень высокий"
     },
     "log_messages": {
         "module_loaded": "Система: Модуль обновления памяти загружен.",

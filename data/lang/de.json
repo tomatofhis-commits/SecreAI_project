@@ -117,7 +117,7 @@
         "tab_extensions": "Erweiterungen (Extensions)",
         "enable_subtitle": "Lokale KI-Untertitel-Systemintegration aktivieren\n(Sendet Text an ws://localhost:8765)",
         "deprecation_notice": "⚠ Lebensende der Gemini 2.5 Serie\nGemini 2.5 Flash: 17. Juni 2026 / Gemini 2.5 Flash-Lite: 22. Juli 2026",
-        "thinking_level_label": "Denkstufe (nur 3.1-flash-lite / 3.5-flash):",
+        "thinking_level_label": "Denkstufe:",
         "thinking_min": "Minimal",
         "thinking_low": "Niedrig",
         "thinking_mid": "Mittel",
@@ -217,7 +217,8 @@
         "dict_msg_applied": "Übernommen. Klicken Sie auf 'Speichern', um die Änderungen zu sichern.",
         "dict_confirm_delete": "Möchten Sie '{name}' aus dem Wörterbuch löschen?",
         "dict_msg_save_success": "Wörterbuch erfolgreich gespeichert und angewendet.",
-        "dict_confirm_discard": "Nicht gespeicherte Änderungen verwerfen?"
+        "dict_confirm_discard": "Nicht gespeicherte Änderungen verwerfen?",
+        "thinking_xhigh": "Sehr hoch"
     },
     "log_messages": {
         "module_loaded": "System: Gedächtnisaktualisierungsmodul geladen.",

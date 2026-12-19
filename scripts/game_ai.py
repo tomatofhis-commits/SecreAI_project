@@ -1345,25 +1345,23 @@ def chat_with_ai(prompt, image=None, config=None, root=None, lang_data=None, dic
                 content = h.replace("AI:", "").replace("You: ", "").replace("あなた: ", "").strip()
                 gemini_history.append({"role": role, "parts": [{"text": content}]})
 
-            # --- 思考レベル設定 (gemini-3.1-flash-lite / gemini-3.5-flash など) ---
+            # --- 思考レベル設定 (model_registry 一元管理) ---
             if level is None:
                 thinking_budget = config.get("THINKING_BUDGET", "medium").lower()
                 level = thinking_budget
             
-            is_thinking_supported = (
-                actual_model_id in ("gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.1-flash-lite-preview")
-            )
-            
-            if is_thinking_supported and level:
-                if actual_model_id == "gemini-3.5-flash":
-                    if level not in ("medium", "high"):
-                        level = "medium"
-                
+            try:
+                from model_registry import normalize_thinking_level
+            except ImportError:
+                from scripts.model_registry import normalize_thinking_level
+
+            normalized_level = normalize_thinking_level(actual_model_id, level)
+            if normalized_level:
                 gemini_config_obj = {
                     "system_instruction": system_instr,
-                    "thinking_config": {"thinking_level": level.upper()}
+                    "thinking_config": {"thinking_level": normalized_level.upper()}
                 }
-                send_log_to_hub(f"システム: 思考レベル {level.upper()} で呼び出し...")
+                send_log_to_hub(f"システム: 思考レベル {normalized_level.upper()} で呼び出し...")
             else:
                 gemini_config_obj = {"system_instruction": system_instr}
 

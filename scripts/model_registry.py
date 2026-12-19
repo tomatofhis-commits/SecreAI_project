@@ -38,17 +38,19 @@ GEMINI_NORMAL_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-3.6-flash",
     "gemini-3.8-flash",
-    "gemini-4-hydrogen",
-    "gemini-4-argon"
+    "gemini-helium",
+    "gemini-4-neon"
 ]
 
 GEMINI_PRO_MODELS = [
     "gemini-3.8-flash（中）",
     "gemini-3.8-flash（高）",
-    "gemini-4-hydrogen（中）",
-    "gemini-4-hydrogen（高）",
-    "gemini-4-argon（中）",
-    "gemini-4-argon（高）"
+    "gemini-helium（中）",
+    "gemini-helium（高）",
+    "gemini-helium（最高）",
+    "gemini-4-neon（中）",
+    "gemini-4-neon（高）",
+    "gemini-4-neon（最高）"
 ]
 
 GEMINI_DB_MODELS = [
@@ -56,14 +58,16 @@ GEMINI_DB_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-3.6-flash",
     "gemini-3.8-flash",
-    "gemini-4-hydrogen",
-    "gemini-4-argon",
+    "gemini-helium",
+    "gemini-4-neon",
     "gemini-3.8-flash（中）",
     "gemini-3.8-flash（高）",
-    "gemini-4-hydrogen（中）",
-    "gemini-4-hydrogen（高）",
-    "gemini-4-argon（中）",
-    "gemini-4-argon（高）"
+    "gemini-helium（中）",
+    "gemini-helium（高）",
+    "gemini-helium（最高）",
+    "gemini-4-neon（中）",
+    "gemini-4-neon（高）",
+    "gemini-4-neon（最高）"
 ]
 
 OPENAI_MODELS = [
@@ -74,16 +78,19 @@ OPENAI_MODELS = [
     "gpt-6.1-sol"
 ]
 
-# 思考レベル（Thinking Budget）をサポートするGeminiモデルID群
-THINKING_SUPPORTED_MODELS = {
-    "gemini-3.1-flash-lite",
-    "gemini-3.5-flash-lite",
-    "gemini-3.6-flash",
-    "gemini-3.8-flash",
-    "gemini-4-hydrogen",
-    "gemini-4-argon",
-    "gemini-3.1-flash-lite-preview"
+# モデルごとの対応思考レベル（昇順：先頭が最小の有効レベル）
+MODEL_THINKING_LEVELS: Dict[str, List[str]] = {
+    "gemini-3.1-flash-lite": ["minimal", "low", "medium", "high"],
+    "gemini-3.1-flash-lite-preview": ["minimal", "low", "medium", "high"],
+    "gemini-3.5-flash-lite": ["minimal", "low", "medium", "high"],
+    "gemini-3.6-flash": ["minimal", "low", "medium", "high"],
+    "gemini-3.8-flash": ["low", "medium", "high"],
+    "gemini-helium": ["minimal", "low", "medium", "high", "xhigh"],
+    "gemini-4-neon": ["low", "medium", "high", "xhigh"],
 }
+
+# 思考レベル（Thinking Budget）をサポートするGeminiモデルID群
+THINKING_SUPPORTED_MODELS = set(MODEL_THINKING_LEVELS.keys())
 
 # 思考レベルの日本語・英語マッピング
 THINKING_LEVEL_MAP = {
@@ -94,7 +101,9 @@ THINKING_LEVEL_MAP = {
     "中": "medium",
     "medium": "medium",
     "高": "high",
-    "high": "high"
+    "high": "high",
+    "最高": "xhigh",
+    "xhigh": "xhigh"
 }
 
 # ==============================================================================
@@ -129,7 +138,13 @@ MODEL_RENAME_MAP = {
     "gemini-3.7-flash（高）": "gemini-3.8-flash（高）",
     "gemini-3.7-flash（中）": "gemini-3.8-flash（中）",
     "gemini-3.7-flash（低）": "gemini-3.8-flash（低）",
-    "gemini-3.7-flash（最小）": "gemini-3.8-flash（最小）",
+    "gemini-3.7-flash（最小）": "gemini-3.8-flash（低）",
+    "gemini-4-hydrogen": "gemini-helium",
+    "gemini-4-hydrogen（中）": "gemini-helium（中）",
+    "gemini-4-hydrogen（高）": "gemini-helium（高）",
+    "gemini-4-argon": "gemini-4-neon",
+    "gemini-4-argon（中）": "gemini-4-neon（中）",
+    "gemini-4-argon（高）": "gemini-4-neon（高）",
 }
 
 # ==============================================================================
@@ -166,6 +181,33 @@ def supports_thinking(model_name: str) -> bool:
         return False
     actual_name, _ = parse_model_name(model_name)
     return actual_name in THINKING_SUPPORTED_MODELS
+
+
+def get_supported_thinking_levels(model_name: str) -> List[str]:
+    """
+    指定されたモデル名（または実モデルID）がサポートする思考レベルのリスト（昇順）を返す。
+    非対応モデルの場合は空リストを返す。
+    """
+    if not model_name:
+        return []
+    actual_name, _ = parse_model_name(model_name)
+    return list(MODEL_THINKING_LEVELS.get(actual_name, []))
+
+
+def normalize_thinking_level(model_name: str, level: Optional[str]) -> Optional[str]:
+    """
+    指定されたモデル名に対して思考レベルを正規化する。
+    - 非対応モデルの場合は None を返す。
+    - 指定レベルがそのモデルでサポートされていない場合（または空の場合）は、
+      そのモデルの最小の有効レベル（supported[0]）を返す。
+    """
+    supported = get_supported_thinking_levels(model_name)
+    if not supported:
+        return None
+    normalized = THINKING_LEVEL_MAP.get(str(level).strip().lower(), None) if level else None
+    if normalized in supported:
+        return normalized
+    return supported[0]
 
 
 def get_default_model(provider: str = "gemini", role: str = "normal") -> str:

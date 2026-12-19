@@ -271,15 +271,13 @@ def main(base_path=None):
                     level = thinking_budget
 
                 try:
-                    from model_registry import supports_thinking
+                    from model_registry import normalize_thinking_level
                 except ImportError:
-                    from scripts.model_registry import supports_thinking
+                    from scripts.model_registry import normalize_thinking_level
 
-                if supports_thinking(local_db_model_id) and level:
-                    if local_db_model_id == "gemini-3.5-flash-lite":
-                        if level not in ("medium", "high"):
-                            level = "medium"
-                    gemini_config_obj["thinking_config"] = {"thinking_level": level.upper()}
+                normalized_level = normalize_thinking_level(local_db_model_id, level)
+                if normalized_level:
+                    gemini_config_obj["thinking_config"] = {"thinking_level": normalized_level.upper()}
 
                 res = client_ge.models.generate_content(
                     model=local_db_model_id,
@@ -351,15 +349,13 @@ def main(base_path=None):
                     level = thinking_budget
 
                 try:
-                    from model_registry import supports_thinking
+                    from model_registry import normalize_thinking_level
                 except ImportError:
-                    from scripts.model_registry import supports_thinking
+                    from scripts.model_registry import normalize_thinking_level
 
-                if supports_thinking(local_db_model_id) and level:
-                    if local_db_model_id == "gemini-3.5-flash-lite":
-                        if level not in ("medium", "high"):
-                            level = "medium"
-                    gemini_config_obj["thinking_config"] = {"thinking_level": level.upper()}
+                normalized_level = normalize_thinking_level(local_db_model_id, level)
+                if normalized_level:
+                    gemini_config_obj["thinking_config"] = {"thinking_level": normalized_level.upper()}
 
                 res = client_ge.models.generate_content(
                     model=local_db_model_id,

@@ -1,4 +1,4 @@
-# SecreAI - 高性能AI秘書システム / High-Performance AI Assistant System (Ver 1.3.11)
+# SecreAI - 高性能AI秘書システム / High-Performance AI Assistant System (Ver 1.3.12)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python: 3.12+](https://img.shields.io/badge/Python-3.12+-blue.svg)](https://www.python.org/)
@@ -11,7 +11,7 @@ SecreAIは、Google Geminiをコアエンジンに据え、ウェブ検索、画
 
 ---
 
-## 主要機能 / Key Features (Ver 1.3.11)
+## 主要機能 / Key Features (Ver 1.3.12)
 
 - **固有名詞自己学習の多層防御バリデータ ＆ 10言語音韻照合 (Ver 1.3.9) / Defense-in-Depth Proper Noun Validator & 10-Language Phonetic Matching**:
   画像認識時の固有名詞自己学習において、文末の疑問符・質問文や日常会話フレーズを第1防壁で高速排除。第2防壁として2,153文字の常用・ゲーム漢字音訓データ（kanji_readings.json）による音読み・訓読み照合や欧文簡易Metaphone・韓国語ハングル数式分解を搭載し、カード名（嵐の目、ウギン 等）や当て字（ウギン＝右舷、ヨーテボリ＝両手掘り 等）の誤認識を完璧に学習しつつ無関係な単語混入を完全遮断。  
@@ -181,12 +181,12 @@ AIのロジック、データベース処理、バックグラウンド並列処
   *Lightweight, low-cost model supporting thinking levels with a great balance of accuracy and cost (~$0.10 input / $0.40 output per 1M tokens).*
 - **gemini-3.6-flash**: **[低コスト・高速 / Low Cost & Fast]** 安定した速度とコストのバランスに優れたモデル（目安：入力 \$0.15 / 出力 \$0.60 per 1M tokens）。  
   *Fast, low-cost model with reliable performance (~$0.15 input / $0.60 output per 1M tokens).*
-- **gemini-3.8-flash**: **[おすすめ・高コスパ / Recommended]** 思考レベル（高/中/低/最小）を調整可能な万能モデル。価格と性能のバランスが最も優れています（目安：入力 \$0.15〜\$0.30 / 出力 \$0.60〜\$1.20 per 1M tokens）。  
-  *Versatile model supporting customizable thinking levels (High/Medium/Low/Minimal) with the best price-performance balance (~$0.15–$0.30 input / $0.60–$1.20 output per 1M tokens).*
-- **gemini-4-hydrogen**: **[次世代標準 / Next-Gen Standard]** 3.8 Flash を上回る推論力と自然な応答を備えた新世代モデル（目安：入力 \$0.30〜\$0.50 / 出力 \$1.20〜\$2.50 per 1M tokens）。  
-  *Next-generation model offering stronger reasoning and natural responses (~$0.30–$0.50 input / $1.20–$2.50 output per 1M tokens).*
-- **gemini-4-argon**: **[最高性能 / Flagship]** 複雑な分析や高度な推論に最適な最上位モデル（目安：入力 \$1.25〜\$2.50 / 出力 \$5.00〜\$10.00 per 1M tokens）。  
-  *Flagship model ideal for complex analysis and deep reasoning (~$1.25–$2.50 input / $5.00–$10.00 output per 1M tokens).*
+- **gemini-3.8-flash**: **[おすすめ・高コスパ / Recommended]** 思考レベル（低/中/高）を調整可能な万能モデル。価格と性能のバランスが最も優れています（目安：入力 \$0.15〜\$0.30 / 出力 \$0.60〜\$1.20 per 1M tokens）。  
+  *Versatile model supporting customizable thinking levels (Low/Medium/High) with the best price-performance balance (~$0.15–$0.30 input / $0.60–$1.20 output per 1M tokens).*
+- **gemini-helium**: **[次世代標準 / Next-Gen Standard]** 3.8 Flash を上回る推論力と自然な応答を備え、思考レベルを最小〜最高（minimal〜xhigh）の5段階で調整可能な最新世代モデル（目安：入力 \$0.30〜\$0.50 / 出力 \$1.20〜\$2.50 per 1M tokens）。  
+  *Next-generation model offering stronger reasoning, natural responses, and 5 thinking levels from minimal to xhigh (~$0.30–$0.50 input / $1.20–$2.50 output per 1M tokens).*
+- **gemini-4-neon**: **[最高性能 / Flagship]** 複雑な分析や高度な推論に最適な最上位モデル。思考レベルは低〜最高（low〜xhigh）の4段階に対応（目安：入力 \$1.25〜\$2.50 / 出力 \$5.00〜\$10.00 per 1M tokens）。  
+  *Flagship model ideal for complex analysis and deep reasoning, supporting 4 thinking levels from low to xhigh (~$1.25–$2.50 input / $5.00–$10.00 output per 1M tokens).*
 
 > [!IMPORTANT]
 > **Gemini の利用制限と無料枠 / Gemini Free Tier & Limits**

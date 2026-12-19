@@ -1,3 +1,8 @@
+ver1.3.12
+・Gemini 最新モデルへの対応：gemini-4-hydrogen を gemini-helium へ、gemini-4-argon を gemini-4-neon へ更新（通常AI・Proモデル・データベース記憶整理用モデルすべてに対応、既存設定の自動マイグレーション付き）
+・モデル別の思考レベル動的切替に対応：各モデルがサポートする最大限の思考レベルを選択可能にし（helium: minimal〜xhigh / neon: low〜xhigh / 3.8-flash: low〜high / 3.1・3.5-flash-lite・3.6-flash: minimal〜high）、非対応モデルへ切り替えた際は自動で最小の有効レベルへ変更されるよう改善
+・全 API 呼び出しスクリプト（game_ai / db_maintenance / update_memory / clear_history / give_feedback / intersecting_ai）の思考レベル判定と正規化を model_registry に統一
+
 ver1.3.11
 ・長期記憶データベース（ChromaDB）の保存期間制限（1年経過分の自動削除）を廃止し、無制限保存に変更
 ・LM Studio 利用時にモデルが未ロードだった場合、自動的にモデルをロードしてから推論・要約（Web検索要約・DB要約など）を実行する機能を追加（scripts/lmstudio_helper.py）

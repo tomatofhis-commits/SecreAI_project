@@ -191,7 +191,7 @@ namespace SecreAI_Hub
                     var statusData = new Dictionary<string, object>
                     {
                         { "status", "ok" },
-                        { "version", "1.3.11" },
+                        { "version", "1.3.12" },
                         { "rtt_process", isRttProcessRunning ? "running" : "stopped" }
                     };
 

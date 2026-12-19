@@ -146,7 +146,7 @@
         "timeout_memory_update": "Memory Update Timeout (seconds):",
         "max_background_workers": "Parallel Workers:",
         "deprecation_notice": "⚠ Gemini 2.5 Series End of Life\nGemini 2.5 Flash: June 17, 2026 / Gemini 2.5 Flash-Lite: July 22, 2026",
-        "thinking_level_label": "Thinking Level (3.1-flash-lite / 3.5-flash only):",
+        "thinking_level_label": "Thinking Level:",
         "thinking_min": "Minimal",
         "thinking_low": "Low",
         "thinking_mid": "Medium",
@@ -230,7 +230,8 @@
         "dict_msg_applied": "Changes applied. Click 'Save Changes to File' to persist.",
         "dict_confirm_delete": "Delete '{name}' from dictionary?",
         "dict_msg_save_success": "Dictionary saved and changes applied successfully.",
-        "dict_confirm_discard": "There are unsaved changes. Discard them?"
+        "dict_confirm_discard": "There are unsaved changes. Discard them?",
+        "thinking_xhigh": "Extra High"
     },
     "log_messages": {
         "module_loaded": "System: Memory update module loaded.",

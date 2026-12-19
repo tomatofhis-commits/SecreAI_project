@@ -130,7 +130,7 @@
         "search_usage_grounding_short": "Google (今月): {count}プロンプト",
         "search_usage_tavily_short": "Tavily (今月): {count}回",
         "deprecation_notice": "⚠  Gemini 2.5 シリーズ 終了予定日\nGemini 2.5 Flash: 2026年6月17日　／　Gemini 2.5 Flash-Lite: 2026年7月22日",
-        "thinking_level_label": "思考レベル (3.1-flash-lite / 3.5-flash のみ):",
+        "thinking_level_label": "思考レベル:",
         "thinking_min": "最小",
         "thinking_low": "低",
         "thinking_mid": "中",
@@ -215,7 +215,8 @@
         "dict_msg_applied": "添削内容を反映しました。\n「変更をファイルに保存して完了」を押すと保存されます。",
         "dict_confirm_delete": "『{name}』を辞書から削除しますか？",
         "dict_msg_save_success": "辞書を保存しました。反映を完了しました。",
-        "dict_confirm_discard": "保存されていない変更があります。破棄しますか？"
+        "dict_confirm_discard": "保存されていない変更があります。破棄しますか？",
+        "thinking_xhigh": "最高"
     },
     "log_messages": {
         "module_loaded": "システム: 記憶更新モジュールをロードしました。",

@@ -117,7 +117,7 @@
         "tab_extensions": "Extensões (Extensions)",
         "enable_subtitle": "Ativar integração do sistema de legendas de IA local\n(Envia texto para ws://localhost:8765)",
         "deprecation_notice": "⚠ Fim da vida útil da série Gemini 2.5\nGemini 2.5 Flash: 17 de junho de 2026 / Gemini 2.5 Flash-Lite: 22 de julho de 2026",
-        "thinking_level_label": "Nível de raciocínio (apenas 3.1-flash-lite / 3.5-flash):",
+        "thinking_level_label": "Nível de raciocínio:",
         "thinking_min": "Mínimo",
         "thinking_low": "Baixo",
         "thinking_mid": "Médio",
@@ -217,7 +217,8 @@
         "dict_msg_applied": "Alterações aplicadas. Clique em 'Salvar' para gravar.",
         "dict_confirm_delete": "Excluir '{name}' do dicionário?",
         "dict_msg_save_success": "Dicionário salvo com sucesso.",
-        "dict_confirm_discard": "Descartar alterações não salvas?"
+        "dict_confirm_discard": "Descartar alterações não salvas?",
+        "thinking_xhigh": "Muito alto"
     },
     "log_messages": {
         "module_loaded": "Sistema: Módulo de atualização de memória carregado.",
